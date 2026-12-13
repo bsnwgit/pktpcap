@@ -509,6 +509,7 @@ Buffer limit is **200 MB per named session**. If the stream exceeds this, the se
 - Node.js/npm (to build the frontend — see the [Quick Start](#quick-start) note if it's unavailable at install time)
 - pip packages: see `requirements.txt` (repo root)
 - System packages (for SAML): `libxml2-dev`, `libxmlsec1-dev`, `libxmlsec1-openssl`, `pkg-config`, `gcc` (installed by `install.sh`)
+- Browser: Safari 16.4+, Chrome 111+ or Firefox 128+ (required by Tailwind CSS 4)
 
 ---
 

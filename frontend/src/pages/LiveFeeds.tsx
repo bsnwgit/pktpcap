@@ -39,7 +39,7 @@ function ServerFileBrowserModal({ initialPath, onSelect, onClose }: {
         <h2 className="text-lg font-semibold text-white mb-4">Browse Server Files</h2>
         <form onSubmit={e => { e.preventDefault(); load(pathInput) }} className="flex items-center gap-2 mb-3">
           <input value={pathInput} onChange={e => setPathInput(e.target.value)}
-            className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white font-mono focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white font-mono focus:outline-hidden focus:ring-2 focus:ring-sky-500" />
           <button type="submit" className="shrink-0 bg-gray-800 hover:bg-gray-700 border border-gray-700 text-white text-sm font-medium rounded-lg px-3 py-1.5">Go</button>
         </form>
         {error && <p className="text-xs text-red-400 mb-2">{error}</p>}
@@ -277,19 +277,19 @@ function PushCommands() {
               <label className="block text-xs text-gray-400 mb-1">SSH Host</label>
               <input value={sshHost} onChange={e => { setSshHostTouched(true); setSshHost(e.target.value) }}
                 placeholder="e.g. 10.20.30.21"
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-sky-500" />
             </div>
             <div className="w-24">
               <label className="block text-xs text-gray-400 mb-1">SSH Port</label>
               <input value={sshPort} onChange={e => setSshPort(e.target.value)} placeholder="22"
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-sky-500" />
             </div>
             <div className="w-32">
               <label className="block text-xs text-gray-400 mb-1">SSH User</label>
               <input value={sshUser} onChange={e => setSshUser(e.target.value)} placeholder="e.g. robert"
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-sky-500" />
             </div>
-            <div className="flex-1 min-w-[14rem]">
+            <div className="flex-1 min-w-56">
               <label className="block text-xs text-gray-400 mb-1">SSH Key File <span className="text-gray-600">(on your machine)</span></label>
               <div
                 onDragOver={e => { e.preventDefault(); setKeyDragOver(true) }}
@@ -303,7 +303,7 @@ function PushCommands() {
                 className={`flex items-center gap-1.5 rounded-lg border ${keyDragOver ? 'border-sky-500 bg-sky-950/30' : 'border-gray-700 bg-gray-800'}`}
               >
                 <input value={sshKeyPath} onChange={e => setSshKeyPath(e.target.value)} placeholder="Drag a file here, browse, or type a path"
-                  className="w-full bg-transparent px-3 py-1.5 text-sm text-white placeholder-gray-600 focus:outline-none" />
+                  className="w-full bg-transparent px-3 py-1.5 text-sm text-white placeholder-gray-600 focus:outline-hidden" />
                 <button type="button" onClick={() => keyFileInputRef.current?.click()}
                   className="shrink-0 mr-1 text-xs px-2 py-1 bg-gray-700 hover:bg-gray-600 text-white rounded-md">
                   Browse…
@@ -312,12 +312,12 @@ function PushCommands() {
                   onChange={e => { const f = e.target.files?.[0]; if (f) applyPickedKeyFilename(f.name); e.target.value = '' }} />
               </div>
             </div>
-            <div className="flex-1 min-w-[14rem]">
+            <div className="flex-1 min-w-56">
               <label className="block text-xs text-gray-400 mb-1">Remote Command <span className="text-gray-600">(on this server)</span></label>
               <div className="flex items-center gap-1.5">
                 <input value={command} onChange={e => { setCommandTouched(true); setCommand(e.target.value) }}
                   placeholder="e.g. /opt/pktpcap/pktpcap"
-                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-sky-500" />
                 {isAdmin && (
                   <button type="button" onClick={() => setBrowsingCommand(true)}
                     className="shrink-0 text-xs px-2 py-1.5 bg-gray-700 hover:bg-gray-600 text-white rounded-md">
@@ -337,10 +337,10 @@ function PushCommands() {
         )}
         <div className="flex items-end gap-3 flex-wrap">
           {tab === 'tshark' && (
-            <div className="flex-1 min-w-[10rem]">
+            <div className="flex-1 min-w-40">
               <label className="block text-xs text-gray-400 mb-1">Session Name</label>
               <input value={sessionName} onChange={e => setSessionName(e.target.value)} placeholder="e.g. alice-laptop"
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-sky-500" />
             </div>
           )}
           <div className="w-36">
@@ -349,7 +349,7 @@ function PushCommands() {
             </label>
             <input value={ifaceName} onChange={e => setIfaceName(e.target.value)}
               placeholder={tab === 'tshark' ? 'e.g. eth0' : 'e.g. any'} list="pktpcap-iface-suggestions"
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-sky-500" />
             <datalist id="pktpcap-iface-suggestions">
               <option value="any" />
               {ownInterfaces.map(i => <option key={i} value={i} />)}
@@ -361,15 +361,15 @@ function PushCommands() {
               <input type="number" min={0} value={duration}
                 onChange={e => { setDurationTouched(true); const v = e.target.value; setDuration(v === '' ? '' : Number(v)) }}
                 placeholder="unlimited"
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-sky-500" />
             </div>
           )}
-          <div className="flex-[2] min-w-[12rem]">
+          <div className="flex-2 min-w-48">
             <label className="block text-xs text-gray-400 mb-1">
               BPF Filter {tab === 'tshark' ? <span className="text-gray-600">(optional)</span> : <span className="text-gray-600">(baked into the command below, optional)</span>}
             </label>
             <input value={bpfFilter} onChange={e => setBpfFilter(e.target.value)} placeholder="e.g. not port 22"
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-sky-500" />
           </div>
         </div>
         {tab === 'tshark' && !duration && (
